@@ -1,0 +1,14 @@
+name: Compilar IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project Faxina.xcodeproj -target Faxina -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build
+      - run: mkdir Payload && cp -R out/Release-iphoneos/Faxina.app Payload/ && zip -qr Faxina.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Faxina-ipa
+          path: Faxina.ipa

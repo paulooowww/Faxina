@@ -1,0 +1,19 @@
+name: Faxina
+options:
+  bundleIdPrefix: com.exemplo
+targets:
+  Faxina:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [FaxinaApp.swift, Fotos.swift, LimpezaView.swift, Saude.swift, Verificador.swift, Midia.swift, Deslizar.swift]
+    settings:
+      SWIFT_VERSION: "5.0"
+      GENERATE_INFOPLIST_FILE: YES
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "O Faxina usa suas fotos para encontrar itens que você pode apagar."
+      INFOPLIST_KEY_NSFaceIDUsageDescription: "Usado para testar se o Face ID funciona."
+      INFOPLIST_KEY_NSMicrophoneUsageDescription: "Usado para testar o microfone."
+      INFOPLIST_KEY_NSCameraUsageDescription: "Usado para testar as câmeras."
